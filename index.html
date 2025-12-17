@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammed Hashim - Backend Software Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f4f4f4;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h1 {
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .hero .contact-info a {
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .hero .contact-info a:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section */
+        section {
+            padding: 4rem 2rem;
+            background: white;
+            margin: 2rem auto;
+            max-width: 1200px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skill-category {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .skill-category h3 {
+            color: #764ba2;
+            margin-bottom: 1rem;
+        }
+
+        .skill-category p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Experience */
+        .experience-item {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .experience-header h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+        }
+
+        .experience-header .date {
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        .experience-item h4 {
+            color: #555;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .experience-item ul {
+            margin-left: 2rem;
+            color: #666;
+        }
+
+        .experience-item li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Education & Certifications */
+        .education-box, .cert-box {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #764ba2;
+        }
+
+        .education-box h3, .cert-box h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-box p, .cert-box p {
+            color: #666;
+            margin: 0.3rem 0;
+        }
+
+        .cert-list {
+            list-style: none;
+        }
+
+        .cert-list li {
+            background: white;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 5px;
+            border-left: 3px solid #667eea;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <h1>MH</h1>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h2>Muhammed Hashim</h2>
+        <p>Backend Software Engineer (Django / Cloud)</p>
+        <p style="font-size: 1.2rem;">Thrissur, Kerala, India</p>
+        <div class="contact-info">
+            <a href="tel:+917025674097">📞 +91 7025674097</a>
+            <a href="mailto:highbrowdirector@gmail.com">✉️ highbrowdirector@gmail.com</a>
+            <a href="https://linkedin.com/in/hashimjvz" target="_blank">🔗 LinkedIn</a>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>Professional Summary</h2>
+        <p style="font-size: 1.1rem; line-height: 1.8; color: #555;">
+            Backend Software Engineer with <strong>professionally active experience since 2018</strong>, including <strong>4 years of industry work during undergraduate studies</strong> and <strong>3+ years of full-time experience post-graduation</strong>. Specialized in building and scaling <strong>production-grade healthcare platforms</strong> using <strong>Python, Django, and Django REST Framework</strong>, deployed on <strong>AWS EC2</strong> with <strong>Nginx and uWSGI</strong>. Proven experience leading backend teams, designing asynchronous systems with <strong>Celery and RabbitMQ</strong>, integrating complex third-party healthcare APIs, and optimizing performance for real-world clinical workflows across <strong>Singapore and Malaysia</strong>.
+        </p>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2>Core Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>Backend & APIs</h3>
+                <p>Python, Django, Django REST Framework (DRF), REST API design, authentication, pagination, rate limiting</p>
+            </div>
+            <div class="skill-category">
+                <h3>Asynchronous & Messaging</h3>
+                <p>Celery, RabbitMQ (background jobs, retries, scheduling)</p>
+            </div>
+            <div class="skill-category">
+                <h3>Databases</h3>
+                <p>MySQL (query optimization, indexing), MongoDB</p>
+            </div>
+            <div class="skill-category">
+                <h3>Cloud & Deployment</h3>
+                <p>AWS EC2, Nginx, uWSGI, Linux server management</p>
+            </div>
+            <div class="skill-category">
+                <h3>Other Technologies</h3>
+                <p>Golang (Gin), MQTT, Postman, Android (basic), Embedded & IoT systems</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2>Professional Experience</h2>
+        
+        <div class="experience-item">
+            <div class="experience-header">
+                <div>
+                    <h3>Scalgo Technologies – Trivandrum, India</h3>
+                    <h4>Senior Software Engineer</h4>
+                </div>
+                <span class="date">Apr 2024 – Apr 2025</span>
+            </div>
+            <ul>
+                <li>Led a <strong>6-member backend team</strong> in developing and maintaining a large-scale <strong>Healthcare / Clinic Management System</strong> used by clinics in <strong>Singapore and Malaysia</strong>.</li>
+                <li>Designed and developed RESTful APIs using <strong>Django and DRF</strong> to support appointment scheduling, queue management, payments, and end-to-end patient workflows.</li>
+                <li>Owned <strong>end-to-end backend deployment</strong> on <strong>AWS EC2</strong>, configuring <strong>Nginx and uWSGI</strong> for secure, production-grade performance.</li>
+                <li>Implemented <strong>Celery + RabbitMQ</strong> pipelines for emails, notifications, insurance workflows, and scheduled jobs, improving responsiveness under peak load.</li>
+                <li>Built and enhanced core modules including <strong>Queue Management</strong>, <strong>Appointment Management</strong>, <strong>Split Payments</strong>, and patient lifecycle features.</li>
+                <li>Integrated multiple <strong>third-party healthcare and insurance APIs</strong> (including CHAS claims), ensuring secure and reliable data exchange.</li>
+                <li>Conducted code reviews, optimized database queries, and improved API performance to ensure scalability and maintainability.</li>
+                <li>Collaborated closely with Product and QA teams for sprint planning, requirement refinement, and on-time production releases.</li>
+            </ul>
+        </div>
+
+        <div class="experience-item">
+            <div class="experience-header">
+                <div>
+                    <h3>Scalgo Technologies – Trivandrum, India</h3>
+                    <h4>Software Engineer</h4>
+                </div>
+                <span class="date">Feb 2023 – Apr 2024</span>
+            </div>
+            <ul>
+                <li>Developed backend features and REST APIs using <strong>Python, Django, and DRF</strong> for a clinic management platform.</li>
+                <li>Implemented database migrations and schema updates, ensuring data consistency across environments.</li>
+                <li>Used <strong>Postman</strong> extensively for API testing, debugging, and documentation.</li>
+                <li>Participated in Agile workflows using <strong>Redmine</strong> for sprint planning, task tracking, and bug management.</li>
+                <li>Worked closely with senior engineers to refine requirements and deliver high-quality backend features.</li>
+            </ul>
+        </div>
+
+        <div class="experience-item">
+            <div class="experience-header">
+                <div>
+                    <h3>OTTYIO Pvt Ltd – Thrissur, India</h3>
+                    <h4>Software Engineer (Backend / IoT)</h4>
+                </div>
+                <span class="date">Jul 2018 – Dec 2022</span>
+            </div>
+            <p style="color: #666; margin-bottom: 1rem;"><em>(Part-time during B.Tech, transitioned to full-time)</em></p>
+            <ul>
+                <li>Designed and implemented a backend server using <strong>Golang (Gin framework)</strong> with <strong>MongoDB</strong> to support real-time IoT device communication.</li>
+                <li>Developed an <strong>Android application</strong> for home automation, enabling users to remotely control and monitor devices.</li>
+                <li>Managed and configured <strong>MQTT brokers</strong> on cloud infrastructure for reliable, low-latency device messaging.</li>
+                <li>Built internal testing and simulation tools for embedded teams using <strong>Golang (Fyne UI)</strong> and <strong>Python (Tkinter)</strong>, reducing QA effort.</li>
+                <li>Collaborated with embedded, mobile, and product teams to ensure seamless hardware–software integration.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2>Education</h2>
+        <div class="education-box">
+            <h3>Bachelor of Technology (B.Tech) – Computer Science and Engineering</h3>
+            <p><strong>Vidya Academy of Science And Technology, Thrissur</strong></p>
+            <p>APJ Abdul Kalam Technological University (KTU) | Jul 2022</p>
+            <p><strong>GPA:</strong> 7.16 / 10</p>
+            <p style="margin-top: 1rem;"><strong>Final Year Project:</strong> Automated Classroom System using sensors and Raspberry Pi to detect occupancy and automatically control lights and fans, with a companion Android application. Implemented using <strong>Python, Firebase, and embedded hardware components</strong>.</p>
+        </div>
+
+        <h2 style="margin-top: 3rem;">Accomplishments & Highlights</h2>
+        <ul style="margin-left: 2rem; color: #666; line-height: 2;">
+            <li>Promoted to <strong>Senior Software Engineer</strong> at Scalgo Technologies for strong performance and leadership.</li>
+            <li>Led development of critical backend features, improving system performance and client satisfaction.</li>
+            <li>Improved code quality and reduced defects through structured code reviews and best-practice adoption.</li>
+            <li><strong>Open-source contribution:</strong> Bug fix merged into the official release of <strong>django-push-notifications</strong>.</li>
+        </ul>
+
+        <h2 style="margin-top: 3rem;">Languages</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>English</h3>
+                <p>Advanced (C1)</p>
+            </div>
+            <div class="skill-category">
+                <h3>Malayalam</h3>
+                <p>Native / Proficient (C2)</p>
+            </div>
+            <div class="skill-category">
+                <h3>Hindi</h3>
+                <p>Intermediate (B1)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <h2>Certifications</h2>
+        <ul class="cert-list">
+            <li><strong>Software Engineer</strong> – HackerRank</li>
+            <li><strong>Python</strong> – HackerRank</li>
+            <li><strong>Architecting with Google Compute Engine</strong> – Coursera</li>
+        </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Muhammed Hashim. All rights reserved.</p>
+    </footer>
+</body>
+</html>
