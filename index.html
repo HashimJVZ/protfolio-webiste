@@ -1,438 +1,1151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhammed Hashim - Backend Software Engineer</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammed Hashim — Data Engineer</title>
+<script>
+(function(){try{var t=localStorage.getItem('hj-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;1,300&family=Outfit:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #f4f4f4;
-        }
+:root {
+  --cream: #f5f1ea;
+  --cream2: #ede8df;
+  --cream3: #e4ddd0;
+  --ink: #1a1612;
+  --ink2: #3d3630;
+  --ink3: #6b6257;
+  --teal: #0b5563;
+  --teal-light: #e0f0f3;
+  --teal-mid: #3a8fa0;
+  --amber: #c47d1a;
+  --amber-light: #fdf0d8;
+  --red: #b84040;
+  --border: rgba(26,22,18,0.1);
+  --border2: rgba(26,22,18,0.18);
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Outfit', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --surface: #ffffff;
+  --bg-deep: var(--ink);
+  --bg-deep-text: var(--cream);
+  color-scheme: light;
+}
 
-        /* Navigation */
-        nav {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 1rem 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
+[data-theme="dark"] {
+  --cream: #14110d;
+  --cream2: #1c1813;
+  --cream3: #241f18;
+  --ink: #f2ede4;
+  --ink2: #c9c2b6;
+  --ink3: #948c7f;
+  --teal: #5cc2d6;
+  --teal-light: #12333a;
+  --teal-mid: #6fcbdd;
+  --amber: #e0a445;
+  --amber-light: #3a2c14;
+  --red: #d96666;
+  --border: rgba(242,237,228,0.1);
+  --border2: rgba(242,237,228,0.2);
+  --surface: #1d1812;
+  --bg-deep: #0c0a07;
+  --bg-deep-text: var(--ink);
+  color-scheme: dark;
+}
 
-        nav .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+html{scroll-behavior:smooth}
 
-        nav h1 {
-            font-size: 1.5rem;
-        }
+* { transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease; }
 
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            transition: opacity 0.3s;
-        }
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 5rem;
+  background: color-mix(in srgb, var(--cream) 88%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--teal);
+  letter-spacing: 0.12em;
+  font-weight: 500;
+}
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.82rem;
+  color: var(--ink3);
+  text-decoration: none;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--teal); }
 
-        nav a:hover {
-            opacity: 0.8;
-        }
+.nav-right { display: flex; align-items: center; gap: 2rem; }
+.theme-toggle {
+  position: relative;
+  width: 52px; height: 28px;
+  border-radius: 100px;
+  border: 1px solid var(--border2);
+  background: var(--cream2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.3s, border-color 0.3s;
+}
+.theme-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--teal);
+  transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"] .theme-toggle::after { transform: translateX(24px); }
+.tt-icon {
+  position: absolute;
+  font-size: 0.75rem;
+  line-height: 1;
+  transition: opacity 0.3s;
+}
+.tt-sun { left: 7px; color: var(--amber); }
+.tt-moon { right: 7px; color: var(--teal-mid); }
+[data-theme="dark"] .tt-sun { opacity: 0.35; }
+.tt-moon { opacity: 0.35; }
+[data-theme="dark"] .tt-moon { opacity: 1; }
 
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 8rem 2rem 4rem;
-            text-align: center;
-            margin-top: 60px;
-        }
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  align-items: center;
+  padding: 0 5rem;
+  gap: 4rem;
+  position: relative;
+}
 
-        .hero h2 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
+.hero-bg-text {
+  position: absolute;
+  bottom: -0.1em;
+  right: -0.05em;
+  font-family: var(--serif);
+  font-size: clamp(10rem, 18vw, 18rem);
+  font-weight: 700;
+  font-style: italic;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(11,85,99,0.08);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
 
-        .hero p {
-            font-size: 1.5rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-        }
+.hero-left { position: relative; z-index: 1; }
 
-        .hero .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-            margin-top: 2rem;
-        }
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--teal);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--teal-light);
+  padding: 0.35rem 0.9rem;
+  border-radius: 2px;
+  margin-bottom: 2rem;
+}
+.hero-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--teal-mid);
+}
 
-        .hero .contact-info a {
-            color: white;
-            text-decoration: none;
-            transition: transform 0.3s;
-            display: inline-block;
-        }
+.hero-name {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 6.5vw, 6rem);
+  font-weight: 700;
+  line-height: 1.0;
+  color: var(--ink);
+  margin-bottom: 0.3em;
+}
+.hero-name span {
+  display: block;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--teal);
+}
 
-        .hero .contact-info a:hover {
-            transform: translateY(-2px);
-        }
+.hero-role {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  color: var(--ink3);
+  letter-spacing: 0.05em;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hero-role::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: var(--amber);
+  display: inline-block;
+}
 
-        /* Container */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
+.hero-bio {
+  font-size: 1.05rem;
+  color: var(--ink2);
+  max-width: 500px;
+  margin-bottom: 2.5rem;
+  line-height: 1.85;
+  font-weight: 300;
+}
 
-        /* Section */
-        section {
-            padding: 4rem 2rem;
-            background: white;
-            margin: 2rem auto;
-            max-width: 1200px;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
 
-        section h2 {
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            color: #667eea;
-            border-bottom: 3px solid #667eea;
-            padding-bottom: 0.5rem;
-        }
+.btn {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.22s;
+  cursor: pointer;
+  border: none;
+}
+.btn-primary {
+  background: var(--teal);
+  color: var(--cream);
+}
+.btn-primary:hover { background: var(--ink); }
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--border2);
+}
+.btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
 
-        /* Skills */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
+/* Hero right — floating cards */
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+.float-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.float-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(11,85,99,0.1);
+}
+.float-card-label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--teal-mid);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.float-card-value {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.float-card-sub {
+  font-size: 0.82rem;
+  color: var(--ink3);
+  margin-top: 0.3rem;
+}
+.float-card-row {
+  display: flex;
+  gap: 1rem;
+}
+.float-card-row .float-card { flex: 1; }
 
-        .skill-category {
-            background: #f9f9f9;
-            padding: 1.5rem;
-            border-radius: 8px;
-            border-left: 4px solid #667eea;
-        }
+/* ── SECTION STRUCTURE ── */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5.5rem 5rem;
+}
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+.section-num {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--teal-mid);
+  letter-spacing: 0.1em;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.section-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
 
-        .skill-category h3 {
-            color: #764ba2;
-            margin-bottom: 1rem;
-        }
+/* ── ABOUT ── */
+#about {
+  background: var(--surface);
+  max-width: 100%;
+  padding: 5.5rem 0;
+}
+#about .inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 5rem;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.about-text {
+  font-size: 1.1rem;
+  color: var(--ink2);
+  line-height: 1.9;
+  font-weight: 300;
+}
+.about-text p + p { margin-top: 1.25rem; }
+.about-highlight {
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--teal);
+  line-height: 1.5;
+  border-left: 3px solid var(--teal);
+  padding-left: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.strengths { display: flex; flex-direction: column; gap: 0.75rem; }
+.strength-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: var(--cream);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  color: var(--ink2);
+  border: 1px solid var(--border);
+}
+.strength-icon {
+  font-size: 1rem;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
 
-        .skill-category p {
-            color: #555;
-            line-height: 1.8;
-        }
+/* ── SKILLS ── */
+.skills-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.skill-block {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.5rem;
+  background: var(--surface);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.skill-block:hover {
+  border-color: var(--teal-mid);
+  transform: translateY(-2px);
+}
+.skill-block-label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--amber);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.pill {
+  display: inline-block;
+  padding: 0.28rem 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  border-radius: 2px;
+  background: var(--cream);
+  color: var(--ink2);
+  border: 1px solid var(--border);
+}
+.pill.highlight {
+  background: var(--teal-light);
+  color: var(--teal);
+  border-color: rgba(11,85,99,0.15);
+}
 
-        /* Experience */
-        .experience-item {
-            margin-bottom: 3rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid #eee;
-        }
+/* ── EXPERIENCE ── */
+#experience { background: var(--surface); max-width: 100%; padding: 5.5rem 0; }
+#experience .inner { max-width: 1100px; margin: 0 auto; padding: 0 5rem; }
 
-        .experience-item:last-child {
-            border-bottom: none;
-        }
+.timeline { position: relative; }
+.timeline-item {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 3rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border);
+}
+.timeline-item:last-child { border-bottom: 1px solid var(--border); }
 
-        .experience-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
-        }
+.t-left {}
+.t-period {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--teal-mid);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+}
+.t-company {
+  font-weight: 500;
+  color: var(--ink);
+  font-size: 0.95rem;
+  margin-bottom: 0.2rem;
+}
+.t-location {
+  font-size: 0.82rem;
+  color: var(--ink3);
+}
+.t-badge {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.7rem;
+  font-family: var(--mono);
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+}
+.badge-current { background: var(--teal-light); color: var(--teal); }
+.badge-senior { background: var(--amber-light); color: var(--amber); }
 
-        .experience-header h3 {
-            color: #667eea;
-            font-size: 1.5rem;
-        }
+.t-right {}
+.t-title {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+.t-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.t-bullets li {
+  font-size: 0.92rem;
+  color: var(--ink2);
+  padding-left: 1.3rem;
+  position: relative;
+  font-weight: 300;
+  line-height: 1.65;
+}
+.t-bullets li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--teal-mid);
+  font-weight: 500;
+}
 
-        .experience-header .date {
-            color: #764ba2;
-            font-weight: bold;
-        }
+/* ── ACCOMPLISHMENTS ── */
+.acc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+.acc-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.75rem;
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.acc-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--teal);
+}
+.acc-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(11,85,99,0.1);
+}
+.acc-card p { font-size: 0.92rem; color: var(--ink2); font-weight: 300; line-height: 1.65; }
 
-        .experience-item h4 {
-            color: #555;
-            margin-bottom: 1rem;
-            font-style: italic;
-        }
+/* ── EDUCATION & CERTS ── */
+.edu-cert-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+.edu-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2rem;
+  background: var(--surface);
+}
+.edu-card-year {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--teal-mid);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.08em;
+}
+.edu-degree {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+.edu-school { font-size: 0.88rem; color: var(--ink3); margin-bottom: 0.25rem; }
+.edu-gpa {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--amber);
+  background: var(--amber-light);
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+}
 
-        .experience-item ul {
-            margin-left: 2rem;
-            color: #666;
-        }
+.certs { display: flex; flex-direction: column; gap: 0.75rem; }
+.cert-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  gap: 1rem;
+}
+.cert-name { font-size: 0.9rem; color: var(--ink2); font-weight: 400; }
+.cert-date { font-family: var(--mono); font-size: 0.72rem; color: var(--ink3); white-space: nowrap; }
 
-        .experience-item li {
-            margin-bottom: 0.5rem;
-        }
+/* ── LANGUAGES ── */
+.lang-grid { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+.lang-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.25rem 1.75rem;
+  background: var(--surface);
+  min-width: 140px;
+}
+.lang-name { font-weight: 500; color: var(--ink); margin-bottom: 0.25rem; }
+.lang-level { font-family: var(--mono); font-size: 0.75rem; color: var(--teal-mid); }
 
-        /* Education & Certifications */
-        .education-box, .cert-box {
-            background: #f9f9f9;
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin-bottom: 1.5rem;
-            border-left: 4px solid #764ba2;
-        }
+/* ── CONTACT ── */
+#contact { background: var(--bg-deep); max-width: 100%; padding: 6rem 0; }
+#contact .inner { max-width: 1100px; margin: 0 auto; padding: 0 5rem; }
+#contact .section-title { color: var(--cream); }
+#contact .section-num { color: var(--teal-mid); }
+#contact .section-rule { background: rgba(245,241,234,0.12); }
 
-        .education-box h3, .cert-box h3 {
-            color: #667eea;
-            margin-bottom: 0.5rem;
-        }
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  margin-top: 3rem;
+  align-items: start;
+}
+.contact-headline {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.35;
+  margin-bottom: 1.25rem;
+}
+.contact-sub { color: rgba(245,241,234,0.55); font-size: 0.95rem; font-weight: 300; margin-bottom: 2rem; }
+.contact-cta { display: flex; gap: 1rem; }
+.btn-light {
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 500;
+}
+.btn-light:hover { background: var(--teal-light); }
+.btn-outline-light {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid rgba(245,241,234,0.25);
+}
+.btn-outline-light:hover { border-color: var(--cream); }
 
-        .education-box p, .cert-box p {
-            color: #666;
-            margin: 0.3rem 0;
-        }
+.contact-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1rem 1.25rem;
+  background: rgba(245,241,234,0.05);
+  border: 1px solid rgba(245,241,234,0.08);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--cream);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.contact-row:hover { background: rgba(245,241,234,0.1); border-color: rgba(11,85,99,0.4); transform: translateX(4px); }
+.cr-icon {
+  width: 38px; height: 38px;
+  background: rgba(11,85,99,0.4);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.cr-label { font-family: var(--mono); font-size: 0.68rem; color: rgba(245,241,234,0.45); letter-spacing: 0.1em; text-transform: uppercase; }
+.cr-val { font-size: 0.9rem; color: var(--cream); }
 
-        .cert-list {
-            list-style: none;
-        }
+/* ── FOOTER ── */
+footer {
+  background: var(--bg-deep);
+  border-top: 1px solid rgba(245,241,234,0.08);
+  text-align: center;
+  padding: 1.75rem 5rem;
+  color: rgba(245,241,234,0.3);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
 
-        .cert-list li {
-            background: white;
-            padding: 1rem;
-            margin-bottom: 0.5rem;
-            border-radius: 5px;
-            border-left: 3px solid #667eea;
-        }
+/* ── ANIMATIONS ── */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rise { opacity: 0; animation: riseIn 0.75s cubic-bezier(0.22,1,0.36,1) forwards; }
+.d1 { animation-delay: 0.05s; }
+.d2 { animation-delay: 0.2s; }
+.d3 { animation-delay: 0.35s; }
+.d4 { animation-delay: 0.5s; }
+.d5 { animation-delay: 0.65s; }
 
-        /* Footer */
-        footer {
-            background: #333;
-            color: white;
-            text-align: center;
-            padding: 2rem;
-            margin-top: 2rem;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            nav ul {
-                gap: 1rem;
-                font-size: 0.9rem;
-            }
-
-            .hero h2 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 1.2rem;
-            }
-
-            section h2 {
-                font-size: 2rem;
-            }
-
-            .experience-header {
-                flex-direction: column;
-            }
-        }
-
-        /* Smooth scroll */
-        html {
-            scroll-behavior: smooth;
-        }
-    </style>
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .nav-right { gap: 0; }
+  #hero { grid-template-columns: 1fr; padding: 5.5rem 1.5rem 3rem; }
+  .hero-bg-text { display: none; }
+  section { padding: 4rem 1.5rem; }
+  #about .inner, #experience .inner, #contact .inner { padding: 0 1.5rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .timeline-item { grid-template-columns: 1fr; gap: 0.75rem; }
+  .edu-cert-grid { grid-template-columns: 1fr; }
+  .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="container">
-            <h1>MH</h1>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#certifications">Certifications</a></li>
-            </ul>
-        </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <div class="hero">
-        <h2>Muhammed Hashim</h2>
-        <p>Backend Software Engineer (Django / Cloud)</p>
-        <p style="font-size: 1.2rem;">Thrissur, Kerala, India</p>
-        <div class="contact-info">
-            <a href="tel:+917025674097">📞 +91 7025674097</a>
-            <a href="mailto:highbrowdirector@gmail.com">✉️ highbrowdirector@gmail.com</a>
-            <a href="https://linkedin.com/in/hashimjvz" target="_blank">🔗 LinkedIn</a>
-        </div>
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MH · hashimjvz</div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+      <span class="tt-icon tt-sun">☀</span>
+      <span class="tt-icon tt-moon">☾</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="padding-top:0; max-width:100%; margin:0;">
+  <div class="hero-left">
+    <div class="hero-tag rise d1">Data Engineer · Backend Specialist</div>
+    <h1 class="hero-name rise d2">
+      Muhammed
+      <span>Hashim</span>
+    </h1>
+    <p class="hero-role rise d3">Python · SQL · AWS · ETL Pipelines</p>
+    <p class="hero-bio rise d4">
+      Data engineer with a strong backend foundation. I build scalable APIs, data-driven systems, and production-grade services — with a proven track record across healthcare, IoT, and data infrastructure.
+    </p>
+    <div class="hero-actions rise d5">
+      <a href="#experience" class="btn btn-primary">View experience</a>
+      <a href="#contact" class="btn btn-ghost">Contact me</a>
     </div>
+  </div>
 
-    <!-- About Section -->
-    <section id="about">
-        <h2>Professional Summary</h2>
-        <p style="font-size: 1.1rem; line-height: 1.8; color: #555;">
-            Backend Software Engineer with <strong>professionally active experience since 2018</strong>, including <strong>4 years of industry work during undergraduate studies</strong> and <strong>3+ years of full-time experience post-graduation</strong>. Specialized in building and scaling <strong>production-grade healthcare platforms</strong> using <strong>Python, Django, and Django REST Framework</strong>, deployed on <strong>AWS EC2</strong> with <strong>Nginx and uWSGI</strong>. Proven experience leading backend teams, designing asynchronous systems with <strong>Celery and RabbitMQ</strong>, integrating complex third-party healthcare APIs, and optimizing performance for real-world clinical workflows across <strong>Singapore and Malaysia</strong>.
-        </p>
-    </section>
+  <div class="hero-right rise d4">
+    <div class="float-card-row">
+      <div class="float-card">
+        <div class="float-card-label">Experience</div>
+        <div class="float-card-value">7+</div>
+        <div class="float-card-sub">Years in industry</div>
+      </div>
+      <div class="float-card">
+        <div class="float-card-label">Companies</div>
+        <div class="float-card-value">3</div>
+        <div class="float-card-sub">Organisations</div>
+      </div>
+    </div>
+    <div class="float-card">
+      <div class="float-card-label">Current role</div>
+      <div class="float-card-value" style="font-size:1.4rem">Data Engineer</div>
+      <div class="float-card-sub">CHISQUARE LABS · Kochi, Kerala</div>
+    </div>
+    <div class="float-card">
+      <div class="float-card-label">Open-source contribution</div>
+      <div class="float-card-sub" style="font-size:0.88rem; color:var(--ink2); line-height:1.6;">Bug fix merged into the official <strong>django-push-notifications</strong> release.</div>
+    </div>
+  </div>
 
-    <!-- Skills Section -->
-    <section id="skills">
-        <h2>Core Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <h3>Backend & APIs</h3>
-                <p>Python, Django, Django REST Framework (DRF), REST API design, authentication, pagination, rate limiting</p>
-            </div>
-            <div class="skill-category">
-                <h3>Asynchronous & Messaging</h3>
-                <p>Celery, RabbitMQ (background jobs, retries, scheduling)</p>
-            </div>
-            <div class="skill-category">
-                <h3>Databases</h3>
-                <p>MySQL (query optimization, indexing), MongoDB</p>
-            </div>
-            <div class="skill-category">
-                <h3>Cloud & Deployment</h3>
-                <p>AWS EC2, Nginx, uWSGI, Linux server management</p>
-            </div>
-            <div class="skill-category">
-                <h3>Other Technologies</h3>
-                <p>Golang (Gin), MQTT, Postman, Android (basic), Embedded & IoT systems</p>
-            </div>
+  <div class="hero-bg-text">Data</div>
+</section>
+
+<!-- ABOUT -->
+<div id="about">
+  <div class="inner">
+    <div class="section-label">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p class="about-highlight">"I care about clean code, performance, and systems that don't break at 2 AM."</p>
+        <div class="about-text">
+          <p>I started my career in backend development with Python and Django, working on healthcare and IoT systems. Over time I transitioned into data engineering, where I now focus on pipelines, data processing, and system reliability.</p>
+          <p>I've led teams, shipped production features used in multiple countries, and made open-source contributions. I approach every problem by first understanding the business need, then translating it into a technical solution that scales.</p>
         </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience">
-        <h2>Professional Experience</h2>
-        
-        <div class="experience-item">
-            <div class="experience-header">
-                <div>
-                    <h3>Scalgo Technologies – Trivandrum, India</h3>
-                    <h4>Senior Software Engineer</h4>
-                </div>
-                <span class="date">Apr 2024 – Apr 2025</span>
-            </div>
-            <ul>
-                <li>Led a <strong>6-member backend team</strong> in developing and maintaining a large-scale <strong>Healthcare / Clinic Management System</strong> used by clinics in <strong>Singapore and Malaysia</strong>.</li>
-                <li>Designed and developed RESTful APIs using <strong>Django and DRF</strong> to support appointment scheduling, queue management, payments, and end-to-end patient workflows.</li>
-                <li>Owned <strong>end-to-end backend deployment</strong> on <strong>AWS EC2</strong>, configuring <strong>Nginx and uWSGI</strong> for secure, production-grade performance.</li>
-                <li>Implemented <strong>Celery + RabbitMQ</strong> pipelines for emails, notifications, insurance workflows, and scheduled jobs, improving responsiveness under peak load.</li>
-                <li>Built and enhanced core modules including <strong>Queue Management</strong>, <strong>Appointment Management</strong>, <strong>Split Payments</strong>, and patient lifecycle features.</li>
-                <li>Integrated multiple <strong>third-party healthcare and insurance APIs</strong> (including CHAS claims), ensuring secure and reliable data exchange.</li>
-                <li>Conducted code reviews, optimized database queries, and improved API performance to ensure scalability and maintainability.</li>
-                <li>Collaborated closely with Product and QA teams for sprint planning, requirement refinement, and on-time production releases.</li>
-            </ul>
+      </div>
+      <div>
+        <div class="strengths">
+          <div class="strength-item">
+            <span class="strength-icon">🔌</span>
+            <span>Designing REST APIs &amp; backend architectures</span>
+          </div>
+          <div class="strength-item">
+            <span class="strength-icon">⚡</span>
+            <span>Building and optimizing data pipelines &amp; ETL systems</span>
+          </div>
+          <div class="strength-item">
+            <span class="strength-icon">☁️</span>
+            <span>Working with SQL, Python, AWS, and production systems</span>
+          </div>
+          <div class="strength-item">
+            <span class="strength-icon">🧩</span>
+            <span>Translating business problems into technical solutions</span>
+          </div>
+          <div class="strength-item">
+            <span class="strength-icon">👥</span>
+            <span>Leading backend teams and mentoring engineers</span>
+          </div>
         </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-        <div class="experience-item">
-            <div class="experience-header">
-                <div>
-                    <h3>Scalgo Technologies – Trivandrum, India</h3>
-                    <h4>Software Engineer</h4>
-                </div>
-                <span class="date">Feb 2023 – Apr 2024</span>
-            </div>
-            <ul>
-                <li>Developed backend features and REST APIs using <strong>Python, Django, and DRF</strong> for a clinic management platform.</li>
-                <li>Implemented database migrations and schema updates, ensuring data consistency across environments.</li>
-                <li>Used <strong>Postman</strong> extensively for API testing, debugging, and documentation.</li>
-                <li>Participated in Agile workflows using <strong>Redmine</strong> for sprint planning, task tracking, and bug management.</li>
-                <li>Worked closely with senior engineers to refine requirements and deliver high-quality backend features.</li>
-            </ul>
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="skills-wrap">
+    <div class="skill-block">
+      <div class="skill-block-label">Languages</div>
+      <div class="skill-pills">
+        <span class="pill highlight">Python</span>
+        <span class="pill highlight">SQL</span>
+        <span class="pill">Golang</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-label">Backend &amp; Data</div>
+      <div class="skill-pills">
+        <span class="pill highlight">Django</span>
+        <span class="pill highlight">Django REST Framework</span>
+        <span class="pill">Gin Framework</span>
+        <span class="pill">Celery</span>
+        <span class="pill">RabbitMQ</span>
+        <span class="pill">ETL Pipelines</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-label">Infrastructure &amp; Cloud</div>
+      <div class="skill-pills">
+        <span class="pill highlight">AWS EC2</span>
+        <span class="pill">Nginx</span>
+        <span class="pill">uWSGI</span>
+        <span class="pill">MQTT</span>
+        <span class="pill">DigitalOcean</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-label">Databases</div>
+      <div class="skill-pills">
+        <span class="pill highlight">MySQL</span>
+        <span class="pill">PostgreSQL</span>
+        <span class="pill">MongoDB</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-label">Mobile &amp; Embedded</div>
+      <div class="skill-pills">
+        <span class="pill">Android</span>
+        <span class="pill">Raspberry Pi</span>
+        <span class="pill">Arduino</span>
+        <span class="pill">OpenThread</span>
+        <span class="pill">Firebase</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-label">Practices &amp; Tools</div>
+      <div class="skill-pills">
+        <span class="pill">REST API Design</span>
+        <span class="pill">Agile / Redmine</span>
+        <span class="pill">Code Reviews</span>
+        <span class="pill">Postman</span>
+        <span class="pill">Git</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<div id="experience">
+  <div class="inner">
+    <div class="section-label">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Experience</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="t-left">
+          <div class="t-period">Jan 2026 – Present</div>
+          <div class="t-company">CHISQUARE LABS</div>
+          <div class="t-location">Kochi, Kerala</div>
+          <span class="t-badge badge-current">Current</span>
         </div>
-
-        <div class="experience-item">
-            <div class="experience-header">
-                <div>
-                    <h3>OTTYIO Pvt Ltd – Thrissur, India</h3>
-                    <h4>Software Engineer (Backend / IoT)</h4>
-                </div>
-                <span class="date">Jul 2018 – Dec 2022</span>
-            </div>
-            <p style="color: #666; margin-bottom: 1rem;"><em>(Part-time during B.Tech, transitioned to full-time)</em></p>
-            <ul>
-                <li>Designed and implemented a backend server using <strong>Golang (Gin framework)</strong> with <strong>MongoDB</strong> to support real-time IoT device communication.</li>
-                <li>Developed an <strong>Android application</strong> for home automation, enabling users to remotely control and monitor devices.</li>
-                <li>Managed and configured <strong>MQTT brokers</strong> on cloud infrastructure for reliable, low-latency device messaging.</li>
-                <li>Built internal testing and simulation tools for embedded teams using <strong>Golang (Fyne UI)</strong> and <strong>Python (Tkinter)</strong>, reducing QA effort.</li>
-                <li>Collaborated with embedded, mobile, and product teams to ensure seamless hardware–software integration.</li>
-            </ul>
+        <div class="t-right">
+          <div class="t-title">Data Engineer</div>
+          <ul class="t-bullets">
+            <li>Building and maintaining data pipelines and ETL systems at scale.</li>
+            <li>Focused on data reliability, processing efficiency, and production-grade data infrastructure.</li>
+          </ul>
         </div>
-    </section>
+      </div>
 
-    <!-- Education Section -->
-    <section id="education">
-        <h2>Education</h2>
-        <div class="education-box">
-            <h3>Bachelor of Technology (B.Tech) – Computer Science and Engineering</h3>
-            <p><strong>Vidya Academy of Science And Technology, Thrissur</strong></p>
-            <p>APJ Abdul Kalam Technological University (KTU) | Jul 2022</p>
-            <p><strong>GPA:</strong> 7.16 / 10</p>
-            <p style="margin-top: 1rem;"><strong>Final Year Project:</strong> Automated Classroom System using sensors and Raspberry Pi to detect occupancy and automatically control lights and fans, with a companion Android application. Implemented using <strong>Python, Firebase, and embedded hardware components</strong>.</p>
+      <div class="timeline-item">
+        <div class="t-left">
+          <div class="t-period">Apr 2024 – Apr 2025</div>
+          <div class="t-company">Scalgo Technologies</div>
+          <div class="t-location">Trivandrum, Kerala</div>
+          <span class="t-badge badge-senior">Senior</span>
         </div>
-
-        <h2 style="margin-top: 3rem;">Accomplishments & Highlights</h2>
-        <ul style="margin-left: 2rem; color: #666; line-height: 2;">
-            <li>Promoted to <strong>Senior Software Engineer</strong> at Scalgo Technologies for strong performance and leadership.</li>
-            <li>Led development of critical backend features, improving system performance and client satisfaction.</li>
-            <li>Improved code quality and reduced defects through structured code reviews and best-practice adoption.</li>
-            <li><strong>Open-source contribution:</strong> Bug fix merged into the official release of <strong>django-push-notifications</strong>.</li>
-        </ul>
-
-        <h2 style="margin-top: 3rem;">Languages</h2>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <h3>English</h3>
-                <p>Advanced (C1)</p>
-            </div>
-            <div class="skill-category">
-                <h3>Malayalam</h3>
-                <p>Native / Proficient (C2)</p>
-            </div>
-            <div class="skill-category">
-                <h3>Hindi</h3>
-                <p>Intermediate (B1)</p>
-            </div>
+        <div class="t-right">
+          <div class="t-title">Senior Software Engineer</div>
+          <ul class="t-bullets">
+            <li>Led a team of six backend developers building a large-scale Healthcare/Clinic Management System deployed in Singapore and Malaysia; onboarded 3+ clinics into production.</li>
+            <li>Designed and developed RESTful APIs using Python, Django, and DRF for core healthcare workflows.</li>
+            <li>Managed end-to-end AWS EC2 deployment — configuring Nginx and uWSGI for production-grade performance.</li>
+            <li>Implemented async background tasks (email, notifications, scheduled jobs) with Celery and RabbitMQ.</li>
+            <li>Built core modules: Queue Management, Appointment Management, Split Payment, and patient workflows.</li>
+            <li>Integrated insurance APIs and CHAS claim processing for secure data exchange.</li>
+            <li>Performed code reviews, optimised database queries, and improved API performance for scalability.</li>
+          </ul>
         </div>
-    </section>
+      </div>
 
-    <!-- Certifications Section -->
-    <section id="certifications">
-        <h2>Certifications</h2>
-        <ul class="cert-list">
-            <li><strong>Software Engineer</strong> – HackerRank</li>
-            <li><strong>Python</strong> – HackerRank</li>
-            <li><strong>Architecting with Google Compute Engine</strong> – Coursera</li>
-        </ul>
-    </section>
+      <div class="timeline-item">
+        <div class="t-left">
+          <div class="t-period">Feb 2023 – Apr 2024</div>
+          <div class="t-company">Scalgo Technologies</div>
+          <div class="t-location">Trivandrum, Kerala</div>
+        </div>
+        <div class="t-right">
+          <div class="t-title">Software Engineer</div>
+          <ul class="t-bullets">
+            <li>Developed backend features and REST APIs using Python and Django/DRF for the clinic management platform.</li>
+            <li>Created and maintained database migrations, ensuring accurate schema updates.</li>
+            <li>Used Postman and Redmine in an Agile workflow for API testing, bug tracking, and sprint management.</li>
+            <li>Contributed to code quality through active code review participation.</li>
+          </ul>
+        </div>
+      </div>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2025 Muhammed Hashim. All rights reserved.</p>
-    </footer>
+      <div class="timeline-item">
+        <div class="t-left">
+          <div class="t-period">Jun 2022 – Dec 2022</div>
+          <div class="t-company">OTTYIO Pvt Ltd</div>
+          <div class="t-location">Thrissur, Kerala</div>
+        </div>
+        <div class="t-right">
+          <div class="t-title">Software Developer / Server Administrator</div>
+          <ul class="t-bullets">
+            <li>Built a backend server using Golang (Gin) with MongoDB to support real-time IoT device interactions.</li>
+            <li>Developed an Android application enabling users to remotely control home automation devices.</li>
+            <li>Managed and configured the MQTT broker on cloud infrastructure for reliable IoT device communication.</li>
+            <li>Built internal testing tools for the embedded team using Golang (Fyne UI) and Python (Tkinter).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="t-left">
+          <div class="t-period">Jul 2018 – Jun 2022</div>
+          <div class="t-company">OTTYIO Pvt Ltd</div>
+          <div class="t-location">Thrissur, Kerala · Concurrent with studies</div>
+        </div>
+        <div class="t-right">
+          <div class="t-title">Software Developer</div>
+          <ul class="t-bullets">
+            <li>Developed custom UI components for the company's home automation Android application.</li>
+            <li>Built tools for testing and monitoring 3-phase motor control systems, improving efficiency for field teams.</li>
+            <li>Created a live phase-line status utility with remote ON/OFF control, eliminating manual 2 km trips to reset motors after power failures.</li>
+            <li>Experimented with Raspberry Pi, Arduino, and OpenThread to support IoT hardware development.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ACCOMPLISHMENTS -->
+<section id="accomplishments">
+  <div class="section-label">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Accomplishments</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="acc-grid">
+    <div class="acc-card">
+      <p>Promoted to Senior Software Engineer at Scalgo Technologies for outstanding performance and leadership within the backend team.</p>
+    </div>
+    <div class="acc-card">
+      <p>Led development of critical backend features across a healthcare platform serving clinics in Singapore and Malaysia, improving system performance and client satisfaction.</p>
+    </div>
+    <div class="acc-card">
+      <p>Open-source contribution: submitted a bug fix to the <strong>django-push-notifications</strong> project — merged and included in an official release.</p>
+    </div>
+    <div class="acc-card">
+      <p>Improved code maintainability and reduced bugs through rigorous code review practices and adherence to engineering best standards across multiple teams.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & CERTS -->
+<section id="education">
+  <div class="section-label">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Education &amp; Certifications</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="edu-cert-grid">
+    <div>
+      <div class="edu-card" style="margin-bottom:1rem;">
+        <div class="edu-card-year">2018 – 2022</div>
+        <div class="edu-degree">B.Tech, Computer Science &amp; Engineering</div>
+        <div class="edu-school">Vidya Academy of Science and Technology, Thrissur</div>
+        <div class="edu-school">APJ Abdul Kalam Technological University (KTU)</div>
+        <span class="edu-gpa">GPA 7.16 / 10</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-card-year">2016 – 2018</div>
+        <div class="edu-degree">Higher Secondary — Computer Science</div>
+        <div class="edu-school">IES Public School</div>
+      </div>
+    </div>
+    <div>
+      <div class="certs">
+        <div class="cert-row">
+          <div class="cert-name">Software Engineer · HackerRank</div>
+          <div class="cert-date">Aug 2025</div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-name">Python · HackerRank</div>
+          <div class="cert-date">Nov 2021</div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-name">Architecting with Google Compute Engine · Coursera</div>
+          <div class="cert-date">Jun 2021</div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-name">Google Cloud Fundamentals: Core Infrastructure</div>
+          <div class="cert-date">–</div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-name">Python 3.4.3 Training — Completion Certificate</div>
+          <div class="cert-date">–</div>
+        </div>
+        <div class="cert-row">
+          <div class="cert-name">OpenHack Participation</div>
+          <div class="cert-date">–</div>
+        </div>
+      </div>
+      <div class="lang-grid">
+        <div class="lang-card">
+          <div class="lang-name">English</div>
+          <div class="lang-level">Advanced (C1)</div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-name">Malayalam</div>
+          <div class="lang-level">Native (C2)</div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-name">Hindi</div>
+          <div class="lang-level">Intermediate (B1)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div class="inner">
+    <div class="section-label">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Contact</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="contact-layout">
+      <div>
+        <p class="contact-headline">Let's build something that doesn't break at 2 AM.</p>
+        <p class="contact-sub">Open to data engineering roles, backend opportunities, and interesting technical challenges. Always happy to connect.</p>
+        <div class="contact-cta">
+          <a href="mailto:highbrowdirector@gmail.com" class="btn btn-light">Send an email</a>
+          <a href="https://www.linkedin.com/in/hashimjvz" target="_blank" class="btn btn-outline-light">LinkedIn</a>
+        </div>
+      </div>
+      <div class="contact-list">
+        <a href="mailto:highbrowdirector@gmail.com" class="contact-row">
+          <div class="cr-icon">✉</div>
+          <div>
+            <div class="cr-label">Email</div>
+            <div class="cr-val">highbrowdirector@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+917025674097" class="contact-row">
+          <div class="cr-icon">📞</div>
+          <div>
+            <div class="cr-label">Phone</div>
+            <div class="cr-val">+91 70256 74097</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/hashimjvz" target="_blank" class="contact-row">
+          <div class="cr-icon">in</div>
+          <div>
+            <div class="cr-label">LinkedIn</div>
+            <div class="cr-val">linkedin.com/in/hashimjvz</div>
+          </div>
+        </a>
+        <div class="contact-row" style="cursor:default;">
+          <div class="cr-icon">📍</div>
+          <div>
+            <div class="cr-label">Location</div>
+            <div class="cr-val">Thrissur, Kerala, India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 Muhammed Hashim &nbsp;·&nbsp; Thrissur, Kerala &nbsp;·&nbsp; hashimjvz</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var toggle = document.getElementById('theme-toggle');
+  var stored;
+  try { stored = localStorage.getItem('hj-theme'); } catch (e) {}
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var theme = stored || (prefersDark ? 'dark' : 'light');
+  root.setAttribute('data-theme', theme);
+
+  toggle.addEventListener('click', function () {
+    theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', theme);
+    try { localStorage.setItem('hj-theme', theme); } catch (e) {}
+  });
+})();
+</script>
+
 </body>
 </html>
